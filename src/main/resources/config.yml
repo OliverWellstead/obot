@@ -1,0 +1,157 @@
+# Obot - PvP bot for Paper 26.4
+#
+# Arenas: every arena is a full world folder inside this folder
+# (default: <server root>/arenas). Put the world folder there, for example
+#   arenas/duel_plains/level.dat
+# The bot teleports you to the arena spawn point and spawns in front of you.
+
+# Do not change this. The plugin replaces a config.yml from an older version
+# and keeps your old file as config-old-<number>.yml.
+config-version: 12
+
+# Server lock: this Obot build is paired with one server. The id is the UUID
+# of the server's main world. On any other server Obot turns off.
+# Set it to "" to pair Obot with the current server world.
+server:
+  id: "bab6ce17-da4d-4aab-826f-1f7b6bde7c96"
+
+# The plugin copies an arena from this folder into the server, loads it, and
+# copies it back when the arena unloads. /obot arena create makes a new flat
+# arena here. Spawn points are kept in plugins/Obot/arena-spawns.yml.
+arenas-folder: arenas
+
+# Four separate arena pools. Put arena folder names in a list, for example
+#   duel: [arena1, kitpvp]
+# An empty list uses the default for that pool: duel uses every arena that is
+# not a training arena, and combo, aim and bridge each use their own arena
+# (combo_arena, aim_arena, parkour_bridge), made when it is first needed.
+# Use /obot arena pool <arena> <duel|combo|aim|bridge|none> to change a pool.
+arena-pools:
+  duel: []
+  combo: []
+  aim: []
+  bridge: []
+
+# Players inside the spawn area of the main world are in adventure mode, so
+# they cannot break or place blocks there. Their old game mode comes back when
+# they leave the area. radius is in blocks around the world spawn point.
+spawn-area:
+  adventure: true
+  radius: 64
+
+bot:
+  # Name above the bot.
+  name: "&cObot"
+  # Bot health. 20.0 is the real player health; every difficulty uses it.
+  # Speed is always the vanilla player speed (walk 4.3, sprint 5.6 b/s).
+  # Stop a duel after this many ticks without a hit (20 ticks = 1 second).
+  idle-timeout-ticks: 1200
+  # Show the bot health in the action bar above the hotbar.
+  action-bar: true
+  # Remove items the duel creates or drops; items that were already in the arena stay.
+  clear-arena-items: true
+  # Teleport the player back to where they stood before the duel when it ends.
+  return-player: true
+  # Show a scoreboard with the bot health and the fight numbers.
+  scoreboard: true
+  # Give the player the same kit gear for the duel, and give their own items back after.
+  player-kit: true
+
+learning:
+  # Save what the bot learns about players in learned.yml.
+  enabled: true
+  # Weight of one duel in the running average (0.0 - 1.0).
+  rate: 0.25
+
+# Every bot has real vanilla player stats on every difficulty: 20 health, the
+# damage and attack speed of its weapon, 3.0 blocks attack reach, 4.5 blocks
+# block reach, player eye height 1.62, walk 4.3 and sprint 5.6 b/s, jump 0.42,
+# vanilla knockback and fall damage, and 32-tick potion and apple use time.
+# A difficulty only changes how well the bot plays, never its stats.
+#
+# aim-error-degrees:       how far the bot's aim and arrows can miss
+# reaction-ticks:          ticks between aim updates (20 = 1 second)
+# attack-cooldown-ticks:   ticks between clicks (20 = 1 second). The bot never
+#                          hits faster than the weapon attack speed allows.
+# strafe:                  how much the bot strafes (0 = never, 1 = max)
+# jump-chance:             chance to jump, used for critical hits
+# learning:                0 = never adapt, 1 = adapt to the player fully
+# prediction:              how much the bot aims where you will be,
+#                          and how fast it turns and guards
+difficulties:
+  # New player: slow reactions, misses a lot, does not strafe or jump-crit.
+  beginner:
+    display-name: "&aBeginner"
+    aim-error-degrees: 12.0
+    reaction-ticks: 20
+    attack-cooldown-ticks: 26
+    strafe: 0.05
+    jump-chance: 0.0
+    learning: 0.0
+    prediction: 0.0
+  # Average player: decent aim, clicks a little slower than the weapon allows,
+  # strafes a bit and sometimes jump-crits.
+  intermediate:
+    display-name: "&eIntermediate"
+    aim-error-degrees: 7.0
+    reaction-ticks: 10
+    attack-cooldown-ticks: 16
+    strafe: 0.3
+    jump-chance: 0.06
+    learning: 0.25
+    prediction: 0.2
+  # Good player: full weapon click speed, strafes and jump-crits often.
+  advanced:
+    display-name: "&6Advanced"
+    aim-error-degrees: 3.5
+    reaction-ticks: 6
+    attack-cooldown-ticks: 13
+    strafe: 0.55
+    jump-chance: 0.14
+    learning: 0.5
+    prediction: 0.45
+  # Very good player: quick aim, strong strafing, frequent crits.
+  pro:
+    display-name: "&cPro"
+    aim-error-degrees: 1.5
+    reaction-ticks: 3
+    attack-cooldown-ticks: 13
+    strafe: 0.78
+    jump-chance: 0.24
+    learning: 0.8
+    prediction: 0.75
+  # The strongest setting: near-perfect aim and reaction, still player stats.
+  unbeatable:
+    display-name: "&4Unbeatable"
+    aim-error-degrees: 0.6
+    reaction-ticks: 2
+    attack-cooldown-ticks: 13
+    strafe: 0.92
+    jump-chance: 0.35
+    learning: 1.0
+    prediction: 1.0
+
+# A kit is the gear the bot wears. Weapon damage, sharpness and attack speed
+# come from the real main hand item, the same numbers a player gets.
+# shield: the bot guards with a shield between its own hits.
+# totems: how often the bot comes back from a killing hit.
+# heal-potions: how often the bot heals itself when it is low.
+# golden-apples: same as potions, and it also gives absorption hearts.
+# ranged: the bot shoots arrows when you are far away.
+# crystals: the bot places end crystals and explodes them (crystal PvP).
+# obsidian: how many obsidian blocks the bot has to place crystals on.
+# glowstone: how many glowstone items the bot has to charge respawn anchors.
+# anchors: how many respawn anchors the bot has to place and blow up.
+# tnt-carts: how many TNT minecarts the bot has (TNT cart kit).
+# rails: how many rails the bot has to place the TNT minecarts on.
+# mace: the bot jumps high with wind charges and slams for extra damage while falling.
+# wind-charges: how many wind charges the bot has (mace kit).
+# blocks: the bot places blocks to bridge, tower, climb or break a fall.
+# block-material: which block it uses for that.
+# block-count: how many blocks the bot has (default 64).
+# pickaxe: tool the bot uses to mine blocks in its way (empty = none).
+# hit-cooldown-ticks: fixed hit speed for this kit (0 = the weapon and the difficulty decide).
+# effects: potion effects on the bot, level 1 to 3, for example speed: 2.
+#          Use the Minecraft effect names: speed, strength, resistance,
+#          regeneration, jump_boost, fire_resistance, slow_falling, absorption.
+kits: {}

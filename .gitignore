@@ -1,0 +1,13 @@
+build/
+target/
+.gradle/
+*.class
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.idea/
+*.iml
+.vscode/

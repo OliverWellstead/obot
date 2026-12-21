@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "obot",
+	"version": "${version}",
+	"name": "Obot Fabric",
+	"description": "Duel the Obot PvP bot in your own world. Arenas use coordinates, kits and difficulties match the Obot plugin, and the mirror kit copies your current inventory.",
+	"authors": ["Obot"],
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.obot.fabric.ObotFabric"],
+		"client": ["dev.obot.fabric.ObotFabricClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

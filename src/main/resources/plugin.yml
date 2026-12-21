@@ -1,0 +1,45 @@
+name: Obot
+version: 1.0.0
+main: dev.obot.pvpbot.ObotPlugin
+description: PvP bot that duels players in arena worlds, with configurable difficulty and learning.
+author: Obot
+api-version: '26.3'
+commands:
+  obot:
+    description: Start a duel against the PvP bot, or manage the bot.
+    usage: /obot <kit> <difficulty> [arena]
+    permission: obot.use
+  duel:
+    description: Ask another player for a duel. Accept with /duel accept <player>.
+    usage: /duel <player> <kit> [arena]
+    aliases: [dual]
+    permission: obot.use
+  lobby:
+    description: Go back to the lobby spawn and get the command book.
+    usage: /lobby
+    permission: obot.use
+  rep:
+    description: Show your reputation and kill streak, or the top list.
+    usage: /rep [player|top]
+    aliases: [reputation, coins]
+    permission: obot.use
+  shop:
+    description: Open the reputation shop to buy items.
+    usage: /shop
+    permission: obot.use
+  return:
+    description: Leave combat and go to the pit entrance.
+    usage: /return
+    permission: obot.use
+  cleaning-crew:
+    description: Send 30 unbeatable Cleaning Crew bots into the pit.
+    usage: /cleaning-crew
+    aliases: [cleaningcrew]
+    permission: obot.admin
+permissions:
+  obot.use:
+    description: Use /obot and fight the bot.
+    default: true
+  obot.admin:
+    description: Manage arenas, kits and learned data.
+    default: op

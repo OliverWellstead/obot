@@ -1,0 +1,21 @@
+WEBVTT
+Kind: captions
+Language: en
+
+00:00:00.000 --> 00:00:04.000
+first you need a lever, redstone dust and a piston
+
+00:00:04.000 --> 00:00:08.000
+put the lever on the back of the block to power the circuit
+
+00:00:08.000 --> 00:00:12.000
+run a line of redstone dust from the block to the piston
+
+00:00:12.000 --> 00:00:16.000
+put a repeater in the line to add delay, four ticks is a good start
+
+00:00:16.000 --> 00:00:20.000
+test the circuit with the lever before you hide the dust
+
+00:00:20.000 --> 00:00:24.000
+do not put a redstone torch next to the repeater, it locks it
